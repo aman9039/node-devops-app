@@ -1,0 +1,15 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: node-devops-app:latest
+    container_name: node-devops-app
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      APP_NAME: node-devops-app
+      CORS_ORIGIN: "*"
+    restart: unless-stopped
